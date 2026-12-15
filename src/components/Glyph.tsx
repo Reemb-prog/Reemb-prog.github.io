@@ -4,6 +4,7 @@
 export function Glyph({ kind }: { kind: string }) {
   if (kind === 'count') return <PillCount />;
   if (kind === 'ledger') return <Ledger />;
+  if (kind === 'frames') return <Frames />;
   return <div className="glyph" />;
 }
 
@@ -63,6 +64,32 @@ function Ledger() {
         <path d="M214 160 L223 167 L213 172" />
       </g>
       <text x="230" y="172" fontSize="11" fontFamily="Martian Mono Variable, monospace" fill="#c2321b">S → R</text>
+    </svg>
+  );
+}
+
+function Frames() {
+  // A design frame beside its built page; image slots fill in as they load.
+  const frame = (x: number, label: string, built: boolean) => (
+    <g transform={`translate(${x} 30)`}>
+      <text x="0" y="-8" fontSize="10" fontFamily="Martian Mono Variable, monospace" fill={built ? '#c2321b' : '#1b1816'}>{label}</text>
+      <rect width="118" height="150" fill="none" stroke="#1b1816" strokeOpacity="0.6" strokeDasharray={built ? undefined : '4 3'} />
+      <rect x="10" y="12" width="98" height="10" fill="#1b1816" opacity="0.8" />
+      {[0, 1, 2, 3].map((i) => (
+        <rect key={i} x={10 + (i % 2) * 52} y={34 + Math.floor(i / 2) * 52} width="46" height="46"
+          fill={built && i < 3 ? '#1b1816' : 'none'} fillOpacity="0.18" stroke="#1b1816" strokeOpacity="0.35" />
+      ))}
+      <rect x="10" y="140" width="60" height="4" fill="#1b1816" opacity="0.5" />
+    </g>
+  );
+  return (
+    <svg className="glyph" viewBox="0 0 300 200" role="img" aria-label="A Figma frame beside the built page that matches it, images loading in">
+      {frame(22, 'figma', false)}
+      {frame(160, 'build', true)}
+      <g fill="none" stroke="#c2321b" strokeWidth="1.6" strokeLinecap="round">
+        <path d="M144 104 L154 104" />
+        <path d="M150 99 L155 104 L150 109" />
+      </g>
     </svg>
   );
 }

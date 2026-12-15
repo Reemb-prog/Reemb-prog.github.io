@@ -225,6 +225,26 @@ export const projects: Project[] = [
     lenses: ['build'],
   },
   {
+    id: 'nanami',
+    title: 'Nanami Shop',
+    kind: 'Figma-to-code storefront with a design team',
+    date: 'Dec 2026',
+    glyph: 'frames',
+    question: 'Can a site built from a design team’s Figma frames match them pixel for pixel and still feel fast?',
+    did: [
+      'Worked in Figma with a team of graphic designers: audited their frames, agreed what to build and managed the work as page assignments on separate branches. Live on Netlify.',
+      'Rebuilt each page identical to its approved frame, desktop and phone, while owning the site logic and experience: cart, sign-in, product ordering, navigation and a rewards wheel.',
+      'Kept an image-heavy store light: lazy, async-decoded images, entrance animations that start in view and loops that pause offscreen, all reduced-motion aware.',
+      'Every PR gets a side-by-side Figma vs. build review with a pixel-difference report in CI.',
+    ],
+    numbers: [
+      { value: '275', label: 'image assets across the storefront' },
+      { value: '~110', label: 'Vitest and Playwright tests' },
+    ],
+    stack: ['TypeScript', 'React 19', 'React Router', 'Vite', 'CSS Modules', 'Figma', 'Vitest', 'Playwright', 'Netlify'],
+    lenses: ['build'],
+  },
+  {
     id: 'baraem',
     title: 'Baraem Quran Course',
     kind: 'Mosque course management app',
@@ -329,7 +349,7 @@ export const projects: Project[] = [
 
 /** Order of frames on the strip for each lens. */
 export const order: Record<Lens, string[]> = {
-  build: ['memorybook', 'baraem', 'leila', 'catalog', 'ventureforge', 'roomiesplit', 'ecommerce', 'mealplanner'],
+  build: ['memorybook', 'nanami', 'baraem', 'leila', 'catalog', 'ventureforge', 'roomiesplit', 'ecommerce', 'mealplanner'],
   research: ['controlnet', 'qwen', 'cs197', 'catalog', 'edges', 'speech', 'pills', 'ventureforge', 'ipcourse'],
 };
 
