@@ -80,7 +80,7 @@ A separate blog, **Field notes**, at `/articles/`. It isn't linked from the port
 **The weekly writer.** `.github/workflows/weekly-article.yml` runs every Monday at 06:00 UTC. It:
 
 1. takes the next topic from `articles/topics.json` (or, when the queue is empty, has the model pick a fresh topic in the next category of the rotation),
-2. writes the article with **GitHub Models** (free, uses the workflow's built-in token, model `openai/gpt-4.1` with `gpt-4.1-mini` as fallback),
+2. writes the article with **Gemini** (`gemini-3.8-flash` on Google AI Studio's free tier, thinking level high; no fallback to a smaller model, and if the article can't pass the checks after three rewrites the run fails and nothing is published),
 3. checks it: format, length, at least four sections, no talk of being an AI, and removes any link that isn't to official docs, so citations can't be invented,
 4. builds the site to make sure nothing breaks, commits the post, and redeploys.
 
@@ -88,11 +88,11 @@ The writing rules (voice, and never inventing experiences, numbers or quotes) ar
 
 One-time setup on GitHub:
 
-- Nothing is needed for auto-publishing. To test it, open **Actions → Weekly article → Run workflow**.
+- **API key (required, free):** create a key at [aistudio.google.com/apikey](https://aistudio.google.com/apikey) (no billing account needed), then add it under **Settings → Secrets and variables → Actions → Secrets** as `GEMINI_API_KEY`. On the free tier Google may use prompts to improve its models. To test it, open **Actions → Weekly article → Run workflow**.
 - **Review mode (optional):** under **Settings → Secrets and variables → Actions → Variables**, add `ARTICLE_REVIEW_MODE` = `true`. Each article then arrives as a pull request and goes live when you merge it. This also needs **Settings → Actions → General → Allow GitHub Actions to create and approve pull requests**.
-- **Another model (optional):** set the variable `ARTICLE_MODEL`, e.g. `openai/gpt-4.1-mini`.
+- **Another model or thinking level (optional):** set the variables `ARTICLE_MODEL` (e.g. `gemini-3.6-flash`) or `ARTICLE_THINKING` (`low`, `medium`, `high`).
 
-If a run fails (for example the model's free rate limit), GitHub emails you, and nothing is published that week.
+If a run fails (for example a missing key, the free daily quota, or an article that never passes the checks), GitHub emails you, and nothing is published that week.
 
 ## How it works
 

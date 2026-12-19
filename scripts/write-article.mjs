@@ -1,21 +1,26 @@
-// Writes one new article with GitHub Models and saves it to articles/posts/.
+// Writes one new article with Gemini (Google AI Studio, free tier) and saves it to articles/posts/.
 // Run by .github/workflows/weekly-article.yml every Monday; can also run locally:
 //
-//   GITHUB_TOKEN=<token with models:read> node scripts/write-article.mjs
+//   GEMINI_API_KEY=<key> node scripts/write-article.mjs
 //
 // Env:
-//   GITHUB_TOKEN        token for https://models.github.ai (Actions provides it)
-//   ARTICLE_MODEL       model id, default openai/gpt-4.1
-//   ARTICLE_FALLBACK    model tried if the first fails, default openai/gpt-4.1-mini
+//   GEMINI_API_KEY      key from https://aistudio.google.com/apikey (repository secret in Actions)
+//   ARTICLE_MODEL       model id, default gemini-3.8-flash (free tier)
+//   ARTICLE_THINKING    thinking level, default high (low | medium | high)
 //   ARTICLE_MOCK_FILE   read the model's reply from this file instead (for testing)
 //   DRY_RUN=1           print the article instead of saving it
+//
+// There is deliberately no fallback to a smaller model: if the chosen model can't
+// produce an article that passes the checks, the run fails and nothing is published.
 import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { CATEGORIES, POSTS_DIR, TOPICS_FILE, readPosts, serializePost, slugify } from './articles-lib.mjs';
 
-const ENDPOINT = 'https://models.github.ai/inference/chat/completions';
-const MODEL = process.env.ARTICLE_MODEL || 'openai/gpt-4.1';
-const FALLBACK = process.env.ARTICLE_FALLBACK || 'openai/gpt-4.1-mini';
+const MODEL = process.env.ARTICLE_MODEL || 'gemini-3.8-flash';
+const THINKING = process.env.ARTICLE_THINKING || 'high';
+const ENDPOINT = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(MODEL)}:generateContent`;
+// Covers thinking plus the article (~1500 words is ~3000 tokens), with room to spare.
+const MAX_TOKENS = 32768;
 const ROTATION = ['development', 'research', 'notes'];
 
 // Links are kept only to these sites, so the model cannot invent citations.
@@ -85,25 +90,64 @@ ${past}
 ${formatSpec()}`;
 }
 
-async function callModel(model, messages) {
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// Rate-limited, overloaded or server errors: wait and send the same request again.
+const TRANSIENT = new Set([408, 429, 500, 502, 503, 504]);
+
+/** Seconds Google asks us to wait, from the error's RetryInfo ("37s"), if given. */
+function retryDelay(json) {
+  const info = json.error?.details?.find((d) => d['@type']?.endsWith('RetryInfo'));
+  const sec = parseFloat(info?.retryDelay);
+  return Number.isFinite(sec) ? sec * 1000 : null;
+}
+
+/** One generateContent call. Returns the reply text and the model turn; throws with a clear reason otherwise. */
+async function callModel(system, contents) {
   if (process.env.ARTICLE_MOCK_FILE) return readFileSync(process.env.ARTICLE_MOCK_FILE, 'utf8');
-  const token = process.env.GITHUB_TOKEN;
-  if (!token) throw new Error('GITHUB_TOKEN is not set');
-  const res = await fetch(ENDPOINT, {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${token}`,
-      Accept: 'application/vnd.github+json',
-      'X-GitHub-Api-Version': '2022-11-28',
-      'Content-Type': 'application/json',
+  const key = process.env.GEMINI_API_KEY;
+  if (!key) throw new Error('GEMINI_API_KEY is not set (add it as a repository secret)');
+  const body = JSON.stringify({
+    systemInstruction: { parts: [{ text: system }] },
+    contents,
+    generationConfig: {
+      maxOutputTokens: MAX_TOKENS,
+      thinkingConfig: { thinkingLevel: THINKING },
     },
-    body: JSON.stringify({ model, messages, temperature: 0.7, max_tokens: 4000 }),
   });
-  if (!res.ok) throw new Error(`${model}: HTTP ${res.status} ${(await res.text()).slice(0, 300)}`);
-  const json = await res.json();
-  const text = json.choices?.[0]?.message?.content;
-  if (!text) throw new Error(`${model}: empty reply`);
-  return text;
+
+  for (let attempt = 1; ; attempt++) {
+    const res = await fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'x-goog-api-key': key, 'content-type': 'application/json' },
+      body,
+    });
+    const raw = await res.text();
+    let json;
+    try {
+      json = JSON.parse(raw);
+    } catch {
+      throw new Error(`HTTP ${res.status} ${res.headers.get('content-type') || ''}: reply is not JSON: ${JSON.stringify(raw.slice(0, 200))}`);
+    }
+    if (!res.ok) {
+      const msg = `HTTP ${res.status} ${json.error?.status || ''}: ${json.error?.message || raw.slice(0, 300)}`;
+      if (TRANSIENT.has(res.status) && attempt < 4) {
+        const wait = Math.min(retryDelay(json) ?? 20000 * attempt, 90000);
+        console.warn(`  ${msg.slice(0, 200)}; retrying in ${Math.round(wait / 1000)}s`);
+        await sleep(wait);
+        continue;
+      }
+      throw new Error(msg);
+    }
+    if (json.promptFeedback?.blockReason) throw new Error(`prompt blocked (${json.promptFeedback.blockReason})`);
+    const cand = json.candidates?.[0];
+    if (!cand) throw new Error(`no candidates in reply: ${raw.slice(0, 300)}`);
+    if (cand.finishReason === 'MAX_TOKENS') throw new Error(`reply hit maxOutputTokens (${MAX_TOKENS}) before finishing`);
+    if (cand.finishReason && cand.finishReason !== 'STOP') throw new Error(`reply stopped early (finishReason ${cand.finishReason})`);
+    // Thought parts (if any) are skipped; the article is in the plain text parts.
+    const text = (cand.content?.parts || []).filter((p) => p.text && !p.thought).map((p) => p.text).join('');
+    if (!text.trim()) throw new Error('empty reply');
+    return { text, turn: cand.content };
+  }
 }
 
 /** Parse and check the model's reply. Throws with a reason the retry prompt can use. */
@@ -148,29 +192,23 @@ function parseReply(text) {
 }
 
 async function write(topic, posts) {
-  const messages = [
-    { role: 'system', content: SYSTEM },
-    { role: 'user', content: userPrompt(topic, posts) },
-  ];
-  const attempts = [MODEL, MODEL, FALLBACK];
+  const contents = [{ role: 'user', parts: [{ text: userPrompt(topic, posts) }] }];
+  const ROUNDS = 3; // the same model rewrites until the checks pass
   let lastErr;
-  for (const model of attempts) {
+  for (let round = 1; round <= ROUNDS; round++) {
+    const reply = await callModel(SYSTEM, contents); // API errors end the run here
+    const text = typeof reply === 'string' ? reply : reply.text;
     try {
-      const reply = await callModel(model, messages);
-      try {
-        return { ...parseReply(reply), model };
-      } catch (e) {
-        lastErr = e;
-        console.warn(`[${model}] rejected: ${e.message}`);
-        messages.push({ role: 'assistant', content: reply });
-        messages.push({ role: 'user', content: `That reply has problems: ${e.message}. Rewrite the whole article fixing them.\n\n${formatSpec()}` });
-      }
+      return { ...parseReply(text), model: MODEL };
     } catch (e) {
       lastErr = e;
-      console.warn(`[${model}] failed: ${e.message}`);
+      console.warn(`[${MODEL}] round ${round} rejected: ${e.message}`);
+      // The model's turn goes back unchanged (thought signatures included), then the fix request.
+      contents.push(typeof reply === 'string' ? { role: 'model', parts: [{ text: reply }] } : { role: 'model', ...reply.turn });
+      contents.push({ role: 'user', parts: [{ text: `That reply has problems: ${e.message}. Rewrite the whole article fixing them.\n\n${formatSpec()}` }] });
     }
   }
-  throw new Error(`could not produce a valid article: ${lastErr?.message}`);
+  throw new Error(`no article passed the checks after ${ROUNDS} rounds: ${lastErr?.message}`);
 }
 
 function output(key, value) {

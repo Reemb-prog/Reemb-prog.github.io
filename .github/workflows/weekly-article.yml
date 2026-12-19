@@ -1,11 +1,14 @@
 name: Weekly article
 
-# Every Monday 06:00 UTC (09:00 in Beirut): write one article with GitHub
-# Models (free, uses the built-in token), commit it, and redeploy the site.
+# Every Monday 06:00 UTC (09:00 in Beirut): write one article with Gemini
+# (Google AI Studio free tier), commit it, and redeploy the site.
 # Run it by hand from the Actions tab with "Run workflow".
 #
+# Repository secret (Settings → Secrets and variables → Actions → Secrets):
+#   GEMINI_API_KEY        API key from https://aistudio.google.com/apikey (required)
 # Repository variables (Settings → Secrets and variables → Actions → Variables):
-#   ARTICLE_MODEL         model id, default openai/gpt-4.1
+#   ARTICLE_MODEL         model id, default gemini-3.8-flash
+#   ARTICLE_THINKING      thinking level, default high
 #   ARTICLE_REVIEW_MODE   set to "true" to get a pull request instead of auto-publishing
 on:
   schedule:
@@ -14,7 +17,6 @@ on:
 
 permissions:
   contents: write
-  models: read
   pull-requests: write
   pages: write
   id-token: write
@@ -42,8 +44,9 @@ jobs:
       - name: Write the article
         id: write
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           ARTICLE_MODEL: ${{ vars.ARTICLE_MODEL }}
+          ARTICLE_THINKING: ${{ vars.ARTICLE_THINKING }}
         run: node scripts/write-article.mjs
 
       - name: Check it builds
