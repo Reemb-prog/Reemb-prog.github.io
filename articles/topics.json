@@ -2,11 +2,6 @@
   "_readme": "The weekly writer takes the first topic in `queue`, writes it, and moves it to `used`. Add, remove or reorder topics freely. category is development, research or notes. When the queue is empty, the writer proposes its own topic in the next category of the rotation.",
   "queue": [
     {
-      "title": "Zod at the boundaries: making API contracts executable",
-      "category": "development",
-      "angle": "Why validating data where it enters and leaves a TypeScript app catches drift that types alone miss, with small before/after examples."
-    },
-    {
       "title": "What CLIP similarity does and does not tell you about a generated image",
       "category": "research",
       "angle": "A practical explainer of CLIP score as an evaluation metric for image generation: what it captures, where it fails, and how to pair it with other checks."
@@ -72,5 +67,13 @@
       "angle": "How one bootcamp led to CS229, then CS230, then research methods courses, and how to pick the next thing to learn from the last one."
     }
   ],
-  "used": []
+  "used": [
+    {
+      "title": "Zod at the boundaries: making API contracts executable",
+      "category": "development",
+      "angle": "Why validating data where it enters and leaves a TypeScript app catches drift that types alone miss, with small before/after examples.",
+      "slug": "making-api-contracts-executable-with-zod",
+      "date": "2026-12-19"
+    }
+  ]
 }
