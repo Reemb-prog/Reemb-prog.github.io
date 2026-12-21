@@ -2,11 +2,6 @@
   "_readme": "The weekly writer takes the first topic in `queue`, writes it, and moves it to `used`. Add, remove or reorder topics freely. category is development, research or notes. When the queue is empty, the writer proposes its own topic in the next category of the rotation.",
   "queue": [
     {
-      "title": "What CLIP similarity does and does not tell you about a generated image",
-      "category": "research",
-      "angle": "A practical explainer of CLIP score as an evaluation metric for image generation: what it captures, where it fails, and how to pair it with other checks."
-    },
-    {
       "title": "Running only the affected tests: fast feedback without skipping safety",
       "category": "development",
       "angle": "How to scope test runs to what changed (Vitest related/changed modes, Playwright tags), and when you still need the full suite."
@@ -68,6 +63,13 @@
     }
   ],
   "used": [
+    {
+      "title": "What CLIP similarity does and does not tell you about a generated image",
+      "category": "research",
+      "angle": "A practical explainer of CLIP score as an evaluation metric for image generation: what it captures, where it fails, and how to pair it with other checks.",
+      "slug": "what-clip-similarity-actually-tells-you-about-an-image",
+      "date": "2026-12-21"
+    },
     {
       "title": "Zod at the boundaries: making API contracts executable",
       "category": "development",
