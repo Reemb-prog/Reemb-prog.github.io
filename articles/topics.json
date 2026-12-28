@@ -2,11 +2,6 @@
   "_readme": "The weekly writer takes the first topic in `queue`, writes it, and moves it to `used`. Add, remove or reorder topics freely. category is development, research or notes. When the queue is empty, the writer proposes its own topic in the next category of the rotation.",
   "queue": [
     {
-      "title": "Running only the affected tests: fast feedback without skipping safety",
-      "category": "development",
-      "angle": "How to scope test runs to what changed (Vitest related/changed modes, Playwright tags), and when you still need the full suite."
-    },
-    {
       "title": "Reading a research paper the way CS197 taught me to",
       "category": "notes",
       "angle": "A repeatable method for reading ML papers: first pass, questions, reproducing one figure, and writing down what you still don't believe."
@@ -63,6 +58,13 @@
     }
   ],
   "used": [
+    {
+      "title": "Running only the affected tests: fast feedback without skipping safety",
+      "category": "development",
+      "angle": "How to scope test runs to what changed (Vitest related/changed modes, Playwright tags), and when you still need the full suite.",
+      "slug": "running-only-affected-tests-without-skipping-safety",
+      "date": "2026-12-28"
+    },
     {
       "title": "What CLIP similarity does and does not tell you about a generated image",
       "category": "research",
