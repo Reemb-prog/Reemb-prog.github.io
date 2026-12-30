@@ -10,6 +10,8 @@
     "preview": "vite preview",
     "build:articles": "node scripts/build-articles.mjs",
     "write-article": "node scripts/write-article.mjs",
+    "topics": "node scripts/sync-topics.mjs --show",
+    "test:topics": "node --test scripts/topics.test.mjs",
     "og-images": "python scripts/og-image.py"
   },
   "dependencies": {

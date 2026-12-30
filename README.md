@@ -71,7 +71,8 @@ A separate blog, **Field notes**, at `/articles/`. It isn't linked from the port
 | What | Where |
 |---|---|
 | Posts | `articles/posts/YYYY-MM-DD-slug.md` (front matter: title, description, date, category, tags, slug) |
-| Topic queue | `articles/topics.json` (the weekly writer takes the first one) |
+| Topics | `articles/topics.json` (kept in step with the portfolio, see below) |
+| Topic sync and ranking | `scripts/topics-lib.mjs` |
 | Look | `articles/style.css` (light paper by day, darkroom at night, follows the reader's system setting) |
 | Generator | `scripts/build-articles.mjs` → index pages, one page per post, `feed.xml` (RSS), sitemap |
 
@@ -79,12 +80,28 @@ A separate blog, **Field notes**, at `/articles/`. It isn't linked from the port
 
 **The weekly writer.** `.github/workflows/weekly-article.yml` runs every Monday at 06:00 UTC. It:
 
-1. takes the next topic from `articles/topics.json` (or, when the queue is empty, has the model pick a fresh topic in the next category of the rotation),
+1. syncs the topics with the portfolio and takes the highest-ranked one,
 2. writes the article with **Gemini** (`gemini-3.8-flash` on Google AI Studio's free tier, thinking level high; no fallback to a smaller model, and if the article can't pass the checks after three rewrites the run fails and nothing is published),
 3. checks it: format, length, at least four sections, no talk of being an AI, and removes any link that isn't to official docs, so citations can't be invented,
 4. builds the site to make sure nothing breaks, commits the post, and redeploys.
 
-The writing rules (voice, and never inventing experiences, numbers or quotes) are in `SYSTEM` at the top of `scripts/write-article.mjs`.
+The writing rules (voice, and never inventing experiences, numbers or quotes) are in `SYSTEM` at the top of `scripts/write-article.mjs`. What it knows about Reem is read from `src/data/content.ts` on every run.
+
+**Topics follow the portfolio.** Pushing an edit to `src/data/content.ts` runs `.github/workflows/sync-topics.yml`. A new or changed project gets new topics, a removed one loses its topics, and an important one that has run out is refilled. Topics you added by hand are never changed.
+
+**Which topic comes next.** Score = importance × freshness × repeat × variety:
+
+| Factor | Value |
+|---|---|
+| Importance | current work (`now`) 1.0; projects by their place in `order`, from 0.9 down; learning log 0.5 |
+| Freshness | halves every 12 months, never below 0.4 |
+| Repeat | halves for each of the last 6 articles on the same subject |
+| Variety | × 0.6 if the last article had the same category |
+
+After a minor article, the next one must be important, and the same subject doesn't run twice in a row, whenever another choice exists. So to make a project matter more, move it up in `order`.
+
+- See the ranking: `npm run topics`. Test it: `npm run test:topics`.
+- Write a specific topic next: add `{ "title", "category", "angle", "pin": true }` to `queue` in `articles/topics.json`.
 
 One-time setup on GitHub:
 

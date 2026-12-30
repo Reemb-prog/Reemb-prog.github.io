@@ -1,0 +1,42 @@
+name: Refresh article topics
+
+# When the portfolio's content changes, update articles/topics.json to match.
+# Only the topic list changes; nothing is published. The weekly article run also
+# syncs first, so an edit is picked up even if this run fails.
+on:
+  push:
+    branches: [main]
+    paths: [src/data/content.ts, scripts/topics-lib.mjs]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Shared with the weekly article, so the two never edit the topic list at once.
+concurrency:
+  group: weekly-article
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/sync-topics.mjs
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ARTICLE_MODEL: ${{ vars.ARTICLE_MODEL }}
+          ARTICLE_THINKING: ${{ vars.ARTICLE_THINKING }}
+      - name: Commit the topic list if it changed
+        run: |
+          git diff --quiet articles/topics.json && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh article topics from the portfolio" articles/topics.json
+          git pull --rebase origin main
+          git push origin HEAD:main
