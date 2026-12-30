@@ -7,7 +7,7 @@ Why the portfolio looks and behaves the way it does. Product facts are in [../PR
 | Reader | Time | What they look for | Where it is |
 |---|---|---|---|
 | HR / recruiter | 10–30 s | Name, focus, degree, location, contact, CV file | Hero (name, role, university), header CV button, About facts list, contact section |
-| Senior developer / manager | 30–90 s | Shipped products, testing discipline, leadership, stack | Build lens strip, test counts in "In numbers", the "Now" harness steps |
+| Senior developer / manager | 30–90 s | Shipped products, testing discipline, leadership, stack | Build lens strip (PanelCare first), test counts in "In numbers", the "Now" projects |
 | Researcher / professor | 30–90 s | Method, honest results, coursework lineage | Research lens strip, each project's question, numbers and honest note, the learning log |
 
 So the order is: **identity → choose a lens → the work → who I am → what I'm doing now → the questions I ask → how I learn → tools → contact.** The work comes before the biography because this is a portfolio: a skimmer should see projects in the first viewport.

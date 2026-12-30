@@ -1,4 +1,4 @@
-// All site copy lives here. Every fact comes from "Reem Basho CV - Nov 2026.docx".
+// All site copy lives here. Facts come from "Reem Basho CV - Nov 2026.docx" and, since then, from Reem and the project repos.
 // Edit this file to update the site; components only read from it.
 
 export type Lens = 'build' | 'research';
@@ -12,7 +12,7 @@ export const profile = {
   },
   pitch: {
     build:
-      'I ship tested web products, and right now I lead four developers who each drive their own AI coding agent on one shared codebase, without stepping on each other.',
+      'I ship tested web products. I just led a four-developer team, each with their own AI coding agent on one shared codebase, and now I’m building a job queue designed to survive crashes.',
     research:
       'I run small, honest experiments in vision and multimodal AI, and I write down exactly where they fall short. That part teaches me the most.',
   },
@@ -32,7 +32,7 @@ export const profile = {
   facts: [
     'B.Sc. Computer Science · Rafic Hariri University · 2024–2027',
     'Saida, Lebanon',
-    'Team lead · TechTalks internship · since Nov 2026',
+    'Team lead · TechTalks internship · Nov–Dec 2026',
     'CS scholarship · RHU Web Dev Competition winner, 2024',
   ],
 };
@@ -40,7 +40,7 @@ export const profile = {
 export const about = [
   'I study Computer Science at Rafic Hariri University, and I’m in my senior year.',
   "I learn in chains. A 30-hour AI bootcamp led me to Stanford's CS229, CS229 led to CS230, and one summer I took two research courses that share a name, Stanford's CS197 and Harvard's CS197, because I wanted to know how research is actually done, not just what it found.",
-  "I don't trust an answer until I've built a small experiment around it. Lately that means diffusion models, vision-language models and agent workflows, plus a team of four developers I lead at TechTalks.",
+  "I don't trust an answer until I've built a small experiment around it. Lately that means diffusion models, vision-language models and agent workflows, plus the four-developer team I led at TechTalks.",
   'I start every software project with a harness: rules, specs, gates and logs written before the first line of code, so AI tools work for the plan instead of improvising it.',
 ];
 
@@ -205,6 +205,27 @@ export const projects: Project[] = [
     lenses: ['research'],
   },
   {
+    id: 'panelcare',
+    title: 'PanelCare',
+    kind: 'Solar maintenance platform · TechTalks internship',
+    date: 'Nov–Dec 2026',
+    img: 'panelcare',
+    imgAlt: 'A technician cleaning solar panels on a roof',
+    question: 'Can four AI agents build one product without stepping on each other?',
+    did: [
+      'Team lead of a four-developer team, each driving their own AI coding agent. We built a web app for coordinators and technicians: customers, sites, maintenance plans, dispatch, inspections and service reports.',
+      'Made the repo hold the rules: shared agent instructions, typed API contracts, a design blueprint and a decision log with change-request control. Jira held the status.',
+      'Built a Node.js harness CLI that starts one branch per work item and hands the agent its acceptance criteria and allowed file paths.',
+      'Plan before code: contract, schema, auth and deployment changes needed human sign-off, and tests shipped with the code.',
+    ],
+    numbers: [
+      { value: '21', label: 'work items planned across two sprints' },
+      { value: '4', label: 'developers, each with an AI agent' },
+    ],
+    stack: ['TypeScript', 'Next.js 15', 'React 19', 'Tailwind CSS v4', 'Zod', 'Vitest', 'Playwright', 'Supabase', 'Vercel'],
+    lenses: ['build'],
+  },
+  {
     id: 'memorybook',
     title: 'Memory Book Studio',
     kind: 'Canva-style memory book editor',
@@ -349,28 +370,63 @@ export const projects: Project[] = [
 
 /** Order of frames on the strip for each lens. */
 export const order: Record<Lens, string[]> = {
-  build: ['memorybook', 'nanami', 'baraem', 'leila', 'catalog', 'ventureforge', 'roomiesplit', 'ecommerce', 'mealplanner'],
+  build: ['panelcare', 'memorybook', 'nanami', 'baraem', 'leila', 'catalog', 'ventureforge', 'roomiesplit', 'ecommerce', 'mealplanner'],
   research: ['controlnet', 'qwen', 'cs197', 'catalog', 'edges', 'speech', 'pills', 'ventureforge', 'ipcourse'],
 };
 
-export const now = {
-  title: 'Team lead, TechTalks internship',
-  product: 'PanelCare, a solar maintenance platform',
-  date: 'Nov 2026 – present',
+export type NowItem = {
+  id: string;
+  title: string;
+  meta: string;
+  why: string;
+  how: string[];
+  status: string;
+  stack: string[];
+};
+
+export const now: {
+  line: Record<Lens, string>;
+  context: string;
+  order: Record<Lens, string[]>;
+  items: NowItem[];
+} = {
   line: {
-    build: 'Right now I lead four developers, and their four AI agents, building one product in parallel.',
-    research: 'Right now I am running a live experiment: can four AI coding agents build one product without colliding?',
+    build: 'Right now I’m building a job queue that refuses to lose work, and starting my final year project.',
+    research: 'Right now I’m starting my final year project: can a room be checked for the person who will actually use it?',
   },
-  context:
-    'PanelCare is a web app for coordinators and technicians: customers, sites, systems, recurring maintenance plans, dispatch, inspections and service reports. Four weeks, two sprints.',
-  steps: [
-    { title: 'Jira holds the status', body: '21 work items with stable IDs mapped to Jira keys, owners, reviewers, story points, PR days and blocking dependencies.' },
-    { title: 'The repo holds the rules', body: 'Shared CLAUDE.md / AGENTS.md rules, product scope, typed API contracts, a design blueprint and a decision log with change-request control.' },
-    { title: 'One branch per item', body: 'My Node.js harness CLI starts each branch from current main and hands the agent its acceptance criteria and allowed file paths.' },
-    { title: 'Plan before code', body: 'Routine tasks are self-approved. Contract, schema, auth or deployment changes need human sign-off. Edits outside allowed paths get flagged.' },
-    { title: 'Tests ship with code', body: 'Agents write tests with the code, run only affected tests, and end with a review guide and PR description. Every PR gets a non-author review.' },
+  context: 'Two projects, one habit: find out where the simple version breaks, then design for exactly that.',
+  /** Which project comes first in each lens. */
+  order: { build: ['relay', 'fyp'], research: ['fyp', 'relay'] },
+  items: [
+    {
+      id: 'relay',
+      title: 'Relay',
+      meta: 'Backend engineering project · since Dec 2026',
+      why: 'My operating systems project spread image filters across several machines, but kept its queue in memory. I killed the coordinator halfway through a batch: 3 of 12 images were done and the batch’s state was gone. Relay is my answer to that.',
+      how: [
+        'Jobs live in PostgreSQL, so a crash can’t erase them. Sending the same job twice stores it once.',
+        'Workers will take jobs on short leases. If one dies, another takes over, and a late answer from the first is refused.',
+        'The workload is images: each photo is measured, and its own numbers decide how it’s cleaned and how its objects are cut out.',
+        'I set the direction, make the design decisions and approve each slice. An AI agent writes the code, and every claim needs a test or an experiment.',
+      ],
+      status: 'The image flow works on one machine and jobs can be submitted safely. The workers come next.',
+      stack: ['Python', 'PostgreSQL', 'OpenCV', 'Docker Compose', 'GitHub Actions'],
+    },
+    {
+      id: 'fyp',
+      title: 'Final year project',
+      meta: 'Personalized room accessibility · since Dec 2026',
+      why: 'Accessibility checks usually assume a generic wheelchair user. But people differ in reach, chair size and turning space, so a room that passes on paper can still fail the person in it. We want to know if a personal model predicts that better.',
+      how: [
+        'Describe the person (chair footprint, turning space, seated reach) and the room (walls, doors, furniture) as two digital twins.',
+        'Simulate everyday tasks with geometry and path planning: can they get there, turn, and reach it?',
+        'When the answer is no, search for the smallest furniture change that makes it a yes.',
+        'Compare personal against generic profiles, and simulated annealing against simpler searches, on measured rooms at RHU.',
+      ],
+      status: 'Early days: reading related work and defining the experiments. No results yet.',
+      stack: ['Python', 'PyTorch', 'Pose estimation', 'Shapely', 'FastAPI', 'React', 'Three.js'],
+    },
   ],
-  stack: ['TypeScript', 'Next.js 15', 'React 19', 'Tailwind CSS v4', 'Zod', 'Vitest', 'Playwright', 'Supabase', 'Vercel'],
 };
 
 /** A hint at the research I want to pursue next (from my notes on creativity in diffusion). */
@@ -385,7 +441,8 @@ export const next = {
 
 export const questions: { q: string; target: string }[] = [
   { q: 'Does a diffusion model still need its guide at step 29?', target: 'controlnet' },
-  { q: 'Can four AI agents build one product without stepping on each other?', target: 'now' },
+  { q: 'Can four AI agents build one product without stepping on each other?', target: 'panelcare' },
+  { q: 'What happens to a job when the machine running it dies?', target: 'now' },
   { q: 'Why does a 3B model look at a diagram and still guess?', target: 'qwen' },
   { q: 'Can 429 pages answer you without a language model?', target: 'catalog' },
   { q: 'What do we lose when edges are learned instead of designed?', target: 'edges' },

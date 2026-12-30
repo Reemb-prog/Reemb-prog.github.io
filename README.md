@@ -43,7 +43,7 @@ All text lives in **`src/data/content.ts`**. Components only read from it.
 | About paragraphs | `about` |
 | Projects (question, what I did, numbers, honest note, stack) | `projects` |
 | Which projects each lens shows, and in what order | `order` |
-| The "now" section (team lead, harness steps) | `now` |
+| The "now" section (current projects: why, how, status; `now.order` sets which comes first per lens) | `now` |
 | Questions section, and which frame each one opens | `questions` (`target` is a project id, or `'now'`) |
 | Learning log | `learning` (`lenses` decides which rows are marked) |
 | Skills | `skills` |

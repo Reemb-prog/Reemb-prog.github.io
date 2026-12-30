@@ -46,8 +46,10 @@ Reem is both a builder who ships tested products with AI agent harnesses (she le
 
 ## Evidence on Hand
 
-- CV facts: 15 projects, team-lead role (PanelCare, TechTalks internship, Nov 2026), coursework, LCPC 2026 participation, MOS 2nd place nationally (2019, 2020), RHU Web Development Competition winner (May 2024) and CS scholarship.
+- CV facts: 15 projects, team-lead role (PanelCare, TechTalks internship, Nov–Dec 2026, finished), coursework, LCPC 2026 participation, MOS 2nd place nationally (2019, 2020), RHU Web Development Competition winner (May 2024) and CS scholarship.
 - Real numbers: 228 Vitest tests (Baraem), ~104 tests (Memory Book Studio), ~108 Playwright tests (Leila Hneini site), 429-page catalog (RHU Catalog Explorer), 60 generations / 30 cases × 2 seeds (ControlNet), LoRA r=16 on Tesla T4 (Qwen2.5-VL).
+- Current work (Dec 2026): Relay, a durable job queue (an AI agent writes its code, so never claim Reem hand-wrote it), and the final year project on personalized room accessibility (no results yet).
+- Owner decision: no links to live projects on the site.
 - Absent, must not be fabricated: testimonials, employer logos, GPA, publications, live URLs.
 
 ## Product Principles

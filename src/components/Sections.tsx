@@ -330,41 +330,34 @@ export function Now({ lens }: { lens: Lens }) {
         </h2>
         <div className="now">
           <div className="now-side">
-            <figure className="print" style={{ margin: 0 }} data-reveal="drop">
-              <div className="print-img">
-                <img
-                  className="photo"
-                  src={img('panelcare')}
-                  alt="A technician cleaning solar panels on a roof"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-              <figcaption className="print-caption hand">PanelCare · sprint 1</figcaption>
-            </figure>
-            <p className="now-meta">
-              <strong>{now.title}</strong>
-              {now.product} · {now.date}
-            </p>
-            <ul className="stack" style={{ marginTop: 16 }}>
-              {now.stack.map((s) => (
-                <li key={s}>{s}</li>
-              ))}
-            </ul>
-          </div>
-          <div>
             <p className="now-line">{now.line[lens]}</p>
             <p className="now-context">{now.context}</p>
-            <ol className="steps">
-              {now.steps.map((s, i) => (
-                <li key={s.title} data-reveal="rise" style={{ '--i': i } as React.CSSProperties}>
-                  <div>
-                    <h3>{s.title}</h3>
-                    <p>{s.body}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
+          </div>
+          <div className="now-items">
+            {now.order[lens].map((id) => {
+              const item = now.items.find((n) => n.id === id)!;
+              return (
+                <article key={id} className="now-item" data-reveal="rise">
+                  <h3>{item.title}</h3>
+                  <p className="now-meta">{item.meta}</p>
+                  <h4>Why</h4>
+                  <p>{item.why}</p>
+                  <h4>How</h4>
+                  <ul className="did">
+                    {item.how.map((h) => (
+                      <li key={h}>{h}</li>
+                    ))}
+                  </ul>
+                  <h4>Where it stands</h4>
+                  <p>{item.status}</p>
+                  <ul className="stack">
+                    {item.stack.map((t) => (
+                      <li key={t}>{t}</li>
+                    ))}
+                  </ul>
+                </article>
+              );
+            })}
           </div>
         </div>
       </div>

@@ -1025,18 +1025,6 @@ p {
   position: sticky;
   top: 88px;
 }
-.now-side .print {
-  transform: rotate(-1.4deg);
-}
-.now-meta {
-  margin-top: 30px;
-  color: var(--muted);
-}
-.now-meta strong {
-  display: block;
-  color: var(--ink);
-  font-size: 1.1rem;
-}
 .now-line {
   font-size: clamp(1.6rem, 3vw, 2.4rem);
   font-weight: 600;
@@ -1050,36 +1038,31 @@ p {
   max-width: 60ch;
   color: var(--ink-2);
 }
-.steps {
-  margin: 40px 0 0;
-  padding: 0;
-  list-style: none;
-  counter-reset: step;
-}
-.steps li {
-  counter-increment: step;
-  display: grid;
-  grid-template-columns: 3.4rem 1fr;
-  gap: 12px;
-  padding: 22px 0;
+.now-item + .now-item {
+  margin-top: clamp(40px, 5vw, 64px);
+  padding-top: clamp(40px, 5vw, 64px);
   border-top: 1px solid var(--rule);
 }
-.steps li::before {
-  content: counter(step);
-  font-family: var(--font-hand);
-  font-size: 2.2rem;
-  line-height: 1;
-  color: var(--mark);
-}
-.steps h3 {
-  font-size: 1.15rem;
+.now-item h3 {
+  font-size: 1.6rem;
   font-weight: 700;
-  letter-spacing: -0.01em;
-  margin-bottom: 6px;
+  letter-spacing: -0.015em;
 }
-.steps p {
+.now-meta {
+  margin-top: 4px;
+  color: var(--muted);
+}
+.now-item h4 {
+  margin: 24px 0 6px;
+  font-size: 1rem;
+  font-weight: 700;
+}
+.now-item > p:not(.now-meta) {
   color: var(--ink-2);
-  max-width: 58ch;
+  max-width: 60ch;
+}
+.now-item .stack {
+  margin-top: 20px;
 }
 
 /* ---------- Questions (always night) ---------- */
@@ -1820,9 +1803,6 @@ html.intro body {
   }
   .detail-photo .print {
     max-width: 560px;
-  }
-  .now-side {
-    order: 2;
   }
   .recog {
     grid-template-columns: repeat(2, minmax(0, 1fr));
