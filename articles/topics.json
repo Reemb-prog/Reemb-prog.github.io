@@ -2,6 +2,111 @@
   "_readme": "Topics refresh by themselves when src/data/content.ts changes (scripts/topics-lib.mjs explains the ranking; `npm run topics` shows it). Entries with auto: true are managed by the sync. Yours are never changed: add { title, category, angle }, optionally subject (a project id, 'relay', 'fyp', 'learning'...) and pin: true to have it written next. category is development, research or notes. `seen` is bookkeeping; leave it alone.",
   "queue": [
     {
+      "title": "Tracking Latent Frequency Shifts in DDIM Sampling",
+      "subject": "controlnet",
+      "category": "research",
+      "angle": "Explains how tracking the ratio of low- to high-frequency latent updates reveals when structural layout stabilizes during diffusion sampling.",
+      "auto": true
+    },
+    {
+      "title": "Designing an Oracle Metric to Benchmark Early Stopping",
+      "subject": "controlnet",
+      "category": "research",
+      "angle": "Demonstrates how to build a counterfactual oracle to evaluate whether a dynamic early-exit policy can capture real computational savings.",
+      "auto": true
+    },
+    {
+      "title": "Why Dynamic Inference Routers Default to Conservatism",
+      "subject": "controlnet",
+      "category": "notes",
+      "angle": "Examines why sequential decision routers default to conservative steps when constrained by strict visual fidelity thresholds.",
+      "auto": true
+    },
+    {
+      "title": "Encoding In-Browser MP4 Video with WebCodecs",
+      "subject": "memorybook",
+      "category": "development",
+      "angle": "Explains how to capture client-side canvas frames and encode them directly into MP4 video files using the WebCodecs API.",
+      "auto": true
+    },
+    {
+      "title": "Byte-Range Audio and Video Streaming via Edge Workers",
+      "subject": "memorybook",
+      "category": "development",
+      "angle": "Demonstrates how to proxy and stream media chunks securely from user cloud drives using Cloudflare Workers and AES-GCM tokens.",
+      "auto": true
+    },
+    {
+      "title": "Math Behind Snapping and Smart Guides in Canvas Editors",
+      "subject": "memorybook",
+      "category": "development",
+      "angle": "Walks through the geometric bounding-box calculations needed to implement dynamic alignment guides and threshold snapping in a 2D canvas.",
+      "auto": true
+    },
+    {
+      "title": "Automating Pixel-Diff Checks Against Figma in Pull Requests",
+      "subject": "nanami",
+      "category": "development",
+      "angle": "Explains how to automate visual regression checks in CI by comparing staged UI builds side by side with exported Figma frames.",
+      "auto": true
+    },
+    {
+      "title": "Taming Image Layout Shift and Looping Offscreen Animations",
+      "subject": "nanami",
+      "category": "development",
+      "angle": "Shows how to combine IntersectionObserver with CSS controls to pause offscreen loops and eliminate jank across hundreds of images.",
+      "auto": true
+    },
+    {
+      "title": "Branching Strategies for Designer-Developer Collaborations",
+      "subject": "nanami",
+      "category": "notes",
+      "angle": "Discusses how auditing design frames early and structuring PRs by page assignments prevents visual drift during frontend handoffs.",
+      "auto": true
+    },
+    {
+      "title": "Building Lease-Based Job Queues Directly on PostgreSQL",
+      "subject": "relay",
+      "category": "development",
+      "angle": "Explains how to implement worker leases, timeout reclaim, and fenced job completion directly within PostgreSQL transactions.",
+      "auto": true
+    },
+    {
+      "title": "Designing Idempotent Job Ingestion for Batch Pipelines",
+      "subject": "relay",
+      "category": "development",
+      "angle": "Covers how to build idempotent queue ingestion so that batch workflows survive coordinator crashes without duplicating work.",
+      "auto": true
+    },
+    {
+      "title": "Routing Image Processing Pipelines on Preliminary Metrics",
+      "subject": "relay",
+      "category": "development",
+      "angle": "Explores how measuring statistical image properties upfront allows a batch pipeline to dynamically branch filtering and segmentation tasks.",
+      "auto": true
+    },
+    {
+      "title": "Beyond Standard Clearances: Modeling Personal Mobility Twins",
+      "subject": "fyp",
+      "category": "research",
+      "angle": "Explores why standard accessibility clearances fail individual users and how digital twins model personalized turning and reach envelopes.",
+      "auto": true
+    },
+    {
+      "title": "Simulating Spatial Accessibility with Shapely and 2D Polygons",
+      "subject": "fyp",
+      "category": "development",
+      "angle": "Explains how to use Shapely 2D polygon operations to simulate realistic wheelchair travel paths and reachability against furniture layouts.",
+      "auto": true
+    },
+    {
+      "title": "Formulating Furniture Relocation with Simulated Annealing",
+      "subject": "fyp",
+      "category": "research",
+      "angle": "Details how to formulate furniture rearrangement as a constrained search problem to find minimal layout modifications via simulated annealing.",
+      "auto": true
+    },
+    {
       "title": "Reading a research paper the way CS197 taught me to",
       "subject": "learning",
       "category": "notes",
@@ -108,5 +213,26 @@
       "date": "2026-11-23"
     }
   ],
-  "seen": {}
+  "seen": {
+    "controlnet": "fc5f87b49f32",
+    "qwen": "f6af5c52e44d",
+    "cs197": "80f6ed10942f",
+    "catalog": "82d6f7a60c93",
+    "edges": "b5a1f7f01903",
+    "speech": "0cde5064e5fd",
+    "pills": "5afe31da279d",
+    "ipcourse": "f99b3296aaa0",
+    "panelcare": "21f4bfef0958",
+    "memorybook": "0bc687ca0c63",
+    "nanami": "e97d0d9f41a4",
+    "baraem": "9447b7de68af",
+    "leila": "3757a69193b7",
+    "ventureforge": "3f9bb486bed9",
+    "roomiesplit": "ac6c4072d337",
+    "ecommerce": "e1d6d19e130c",
+    "mealplanner": "43fde075bf9f",
+    "learning": "7c04e7c8b6b3",
+    "relay": "20d396aac3d2",
+    "fyp": "26a0ed5610cb"
+  }
 }
